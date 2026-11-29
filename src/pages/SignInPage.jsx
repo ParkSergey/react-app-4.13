@@ -99,7 +99,6 @@ function SignInPage() {
               errors={errors}
               type="email"
               placeholder="Email address"
-              autoComplete="email"
               rules={{
                 required: 'ВВедите email',
                 pattern: {
@@ -115,7 +114,6 @@ function SignInPage() {
               register={register}
               errors={errors}
               placeholder="Password"
-              autoComplete="password"
               rules={{
                 required: 'Введите password',
               }}

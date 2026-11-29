@@ -109,14 +109,14 @@ function SignUpPage() {
       login(responseData.user);
       navigate('/articles');
     } catch (submitError) {
-      setError('root.server', {
-        type: 'server',
-        message:
-          submitError.message ||
-          'Не удалось подключиться к серверу. Пожалуйста, попробуйте ещё раз.',
-      });
-    }
+      setServerError(
+        submitError.message ||
+        'Ошибка сервера. Пожалуйста, попробуйте еще раз.',
+       
+      );
+    };
   }
+  
 
   return (
     <>
@@ -130,14 +130,12 @@ function SignUpPage() {
             noValidate
           >
             <Input
-              name="Username"
+              name="username"
               register={register}
               errors={errors}
-              type="username"
               placeholder="Username"
-              autoComplete="email"
               rules={{
-                required: 'ВВедите Username',
+                required: 'Введите Username',
                 minLength: { value: 3, message: 'Минимум 3 символа' },
                 maxLength: { value: 20, message: 'Максимум 20 символов' },
               }}
@@ -148,9 +146,8 @@ function SignUpPage() {
               errors={errors}
               type="email"
               placeholder="email"
-              autoComplete="email"
               rules={{
-                required: 'ВВедите email',
+                required: 'Введите email',
                 pattern: {
                   value: /^\S+@\S+\.\S+$/,
                   message: 'Неправильный email',
@@ -163,7 +160,6 @@ function SignUpPage() {
               errors={errors}
               type="password"
               placeholder="Password"
-              autoComplete="password"
               rules={{
                 required: 'Введите пароль',
                 minLength: {
@@ -182,7 +178,6 @@ function SignUpPage() {
               errors={errors}
               type="password"
               placeholder="Repeat Password"
-              autoComplete="new password"
               rules={{
                 required: 'Повторите пароль',
                 validate: (value) =>
@@ -204,5 +199,6 @@ function SignUpPage() {
     </>
   );
 }
+
 
 export default SignUpPage;

@@ -13,7 +13,7 @@ function Input({ name, register, rules, placeholder, type = 'text', errors, clas
     <>
       <input
         className={classes}
-        placeholder={placeholder}
+        placeholder={placeholder ?? name}
         type={type}
         {...props}
         {...register(name, rules)}
