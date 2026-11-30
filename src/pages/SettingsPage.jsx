@@ -43,6 +43,7 @@ function SettingsPage() {
           username: data.user.username || authUsername,
           email: data.user.email,
           image: data.user.image || '',
+          bio: data.user.bio || '',
           password: '',
         });
       })
@@ -55,9 +56,9 @@ function SettingsPage() {
     return () => controller.abort();
   }, [authUsername, token, reset, setError]);
 
-  async function onSubmit({ username, email, password, image }) {
+  async function onSubmit({ username, email, password, image, bio }) {
    
-    const user = { username, email };
+    const user = { username, email, bio };
     if (password) user.password = password;
     if (image) user.image = image;
 

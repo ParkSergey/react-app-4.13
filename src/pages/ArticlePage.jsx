@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import Markdown from 'react-markdown';
 import { useParams } from 'react-router-dom';
 import UserInfo from '../components/UserInfo/UserInfo';
-import Header from '../components/header/Header.jsx';
 import loadingImage from '../assets/images/loading.svg';
 import refresh from '../assets/images/refresh.svg';
 import styles from './ArticlePage.module.css';
@@ -74,7 +73,6 @@ function ArticlePage() {
               image={article.author.image}
               date={article.createdAt}
             />
-            <FavoriteArticle />
           </div>
         </>
       )}
