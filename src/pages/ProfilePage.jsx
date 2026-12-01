@@ -4,6 +4,7 @@ import Pagination from '../components/pagination/Pagination.jsx';
 import UserInfo from '../components/UserInfo/UserInfo.jsx';
 import styles from './ProfilePage.module.css';
 import fallbackAvatar from '../assets/images/Icon.svg';
+import Tags from '../components/tags/Tags.jsx';
 
 const API_URL = 'https://realworld.habsida.net/api';
 const ARTICLES_PER_PAGE = 3;
@@ -134,6 +135,7 @@ function ProfilePage() {
 
         <section className={styles.popularTags} aria-label="Popular tags">
           <h2>Popular tags</h2>
+          <Tags />
           <div className={styles.tagList}>
             {popularTags.map((tag) => (
               <span className={styles.tag} key={tag}>{tag}</span>

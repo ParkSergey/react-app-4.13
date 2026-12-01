@@ -63,9 +63,7 @@ function ArticlePage() {
               {article.body.replace(/(^|\n\n)[ \t]+/g, '$1')}
             </Markdown>
           </div>
-          <div className={styles.tags}>
-            <Tags tagList={article.tagList} />
-          </div>
+       
 
           <div className={styles.userinfo}>
             <UserInfo
@@ -74,6 +72,7 @@ function ArticlePage() {
               date={article.createdAt}
             />
           </div>
+          <Tags tags={article.tagList} />
         </>
       )}
     </>

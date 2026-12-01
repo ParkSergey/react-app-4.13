@@ -19,7 +19,7 @@ export default function ArticleCard({ article }) {
       </h2>
 
       <p className={styles.description}>{article.description}</p>
-      <Tags tagList={article.tagList} />
+      <Tags tags={article.tagList} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import Button from '../components/buttons/Buttons.jsx';
 import { useForm } from 'react-hook-form';
 import Input from '../components/input/Input.jsx';
 import circle from '../assets/images/circle.svg';
+import Tags from '../components/tags/Tags.jsx';
 
 function ButtonsDemo() {
   const {
@@ -30,6 +31,7 @@ function ButtonsDemo() {
       <Button variant="liked">Text</Button>
       <Button variant="outline">Text</Button>
       <Button variant="filled">Text</Button>
+<Tags tags = {['tag1', 'tag2', 'tag3']} />
     </>
   );
 }

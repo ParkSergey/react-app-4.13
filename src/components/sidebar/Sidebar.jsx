@@ -6,7 +6,8 @@ function Sidebar() {
     <section className={styles.article} aria-label="Popular tags">
       <h2 className={styles.popular}>Popular tags</h2>
       <Tags
-        tagList={['one', 'something', 'chinese', 'english', 'french']}
+        className=''
+        tags={['one', 'something', 'chinese', 'english', 'french']}
         compact
       />
     </section>

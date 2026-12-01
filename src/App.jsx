@@ -8,6 +8,7 @@ import SignInPage from './pages/SignInPage.jsx';
 import SignUpPage from './pages/SignUpPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
+import ButtonsDemo from './pages/ButtonsDemo.jsx';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
             </RequireAuth>
           }
         />
+        <Route path="/buttons-demo" element={<ButtonsDemo />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/articles" element={<HomePage />} />
         <Route path="/articles/:slug" element={<Article />} />

@@ -1,14 +1,20 @@
 import styles from './Tags.module.css';
 
-function Tags({ tagList, compact = false }) {
-  const tags = tagList.length ? tagList : Array(9).fill('tag');
+function Tags({ tags = [], className = ''}) {
+if (tags.length === 0) {
+    return null;
+  }
+  const classes = [styles.tags, className].filter(Boolean).join(' ');
 
   return (
-    <div className={`${styles.tags} ${compact ? styles.compact : ''}`}>
+<ul className={classes}>
+   
       {tags.map((tag, i) => (
-        <span key={i}>{tag}</span>
+        <li key={i} className={styles.tag}>
+          {tag}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
