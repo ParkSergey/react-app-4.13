@@ -1,4 +1,3 @@
-
 .compact {
   gap: 10px;
   margin: 16px 0 24px 20px;
@@ -18,14 +17,10 @@
 }
 .tag {
   padding: 2px 12px;
-  color: #AAAAAA;
-  border: 1px solid #AAAAAA;
+  color: #aaaaaa;
+  border: 1px solid #aaaaaa;
   border-radius: 15px;
   font-family: 'SourceSans Pro', sans-serif;
   font-size: 12px;
   line-height: 1.2;
 }
-
-
-
-
