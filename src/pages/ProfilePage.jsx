@@ -4,11 +4,12 @@ import Pagination from '../components/pagination/Pagination.jsx';
 import UserInfo from '../components/UserInfo/UserInfo.jsx';
 import styles from './ProfilePage.module.css';
 import fallbackAvatar from '../assets/images/Icon.svg';
+import loadingImage from '../assets/images/loading.svg';
+import refresh from '../assets/images/refresh.svg';
 import Tags from '../components/tags/Tags.jsx';
 
 const API_URL = 'https://realworld.habsida.net/api';
 const ARTICLES_PER_PAGE = 3;
-const popularTags = ['one', 'something', 'chinese', 'english', 'french'];
 
 function ProfilePage() {
   const [profile, setProfile] = useState(null);
@@ -81,7 +82,12 @@ function ProfilePage() {
   }
 
   if (profileLoading) {
-    return <p className={styles.status} role="status">Loading profile...</p>;
+    return (
+      <p className="loadingIndicator" role="status">
+        <img className="loadingSpinner" src={refresh} alt="" />
+        <img src={loadingImage} alt="Loading profile" />
+      </p>
+    );
   }
 
   if (profileError) {
@@ -112,7 +118,11 @@ function ProfilePage() {
       </section>
 
       <div className={styles.content}>
-        <div className={styles.tabs} role="tablist" aria-label="Profile articles">
+        <div
+          className={styles.tabs}
+          role="tablist"
+          aria-label="Profile articles"
+        >
           <button
             className={activeTab === 'my-articles' ? styles.activeTab : ''}
             type="button"
@@ -133,21 +143,25 @@ function ProfilePage() {
           </button>
         </div>
 
-        <section className={styles.popularTags} aria-label="Popular tags">
-          <h2>Popular tags</h2>
-          <Tags />
-          <div className={styles.tagList}>
-            {popularTags.map((tag) => (
-              <span className={styles.tag} key={tag}>{tag}</span>
-            ))}
-          </div>
+        <section className={styles.article} aria-label="Popular tags">
+          <h2 className={styles.popular}>Popular tags</h2>
+          <Tags
+            className=""
+            tags={['two', 'something', 'chinese', 'english', 'french']}
+            compact
+          />
         </section>
 
         {articlesLoading && (
-          <p className={styles.status} role="status">Loading articles...</p>
+          <p className="loadingIndicator" role="status">
+            <img className="loadingSpinner" src={refresh} alt="" />
+            <img src={loadingImage} alt="Loading articles" />
+          </p>
         )}
         {articlesError && (
-          <p className={styles.status} role="alert">Could not load articles: {articlesError}</p>
+          <p className={styles.status} role="alert">
+            Could not load articles: {articlesError}
+          </p>
         )}
         {!articlesLoading && !articlesError && articles.length === 0 && (
           <p className={styles.status}>Статей пока нет.</p>
@@ -162,7 +176,10 @@ function ProfilePage() {
                 <article className={styles.articleCard} key={article.slug}>
                   <div className={styles.articleHeader}>
                     <UserInfo author={author} date={article.createdAt} />
-                    <span className={styles.favorites} aria-label={`${article.favoritesCount || 0} favorites`}>
+                    <span
+                      className={styles.favorites}
+                      aria-label={`${article.favoritesCount || 0} favorites`}
+                    >
                       <span aria-hidden="true">♥</span>
                       {article.favoritesCount || 0}
                     </span>
@@ -175,7 +192,9 @@ function ProfilePage() {
                   <p className={styles.description}>{article.description}</p>
                   <div className={styles.articleTags}>
                     {(article.tagList || []).map((tag) => (
-                      <span className={styles.articleTag} key={tag}>{tag}</span>
+                      <span className={styles.articleTag} key={tag}>
+                        {tag}
+                      </span>
                     ))}
                   </div>
                 </article>

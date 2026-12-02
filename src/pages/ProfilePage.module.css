@@ -187,3 +187,20 @@
     font-size: 22px;
   }
 }
+.article {
+  width: 748px;
+  max-width: 800px;
+  min-height: 20px;
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  margin: 13px auto 10px;
+  padding: 10px;
+}
+.popular {
+  font-weight: 700;
+  font-size: 16px;
+  color:#333333;
+  margin-bottom: 12px;
+  margin-left: 16px;
+}

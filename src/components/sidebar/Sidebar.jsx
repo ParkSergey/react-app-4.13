@@ -7,7 +7,7 @@ function Sidebar() {
       <h2 className={styles.popular}>Popular tags</h2>
       <Tags
         className=''
-        tags={['one', 'something', 'chinese', 'english', 'french']}
+        tags={['two', 'something', 'chinese', 'english', 'french']}
         compact
       />
     </section>
