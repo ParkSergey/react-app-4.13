@@ -1,0 +1,59 @@
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../components/authentification/AuthContext.jsx';
+import Form from './Form.jsx';
+
+const API_URL = 'https://realworld.habsida.net/api';
+
+function NewArticlePage() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
+  async function createArticle(article) {
+    const response = await fetch(`${API_URL}/articles`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Token ${user.token}`,
+      },
+      body: JSON.stringify({ article }),
+    });
+    const responseText = await response.text();
+    let data;
+
+    try {
+      data = responseText ? JSON.parse(responseText) : null;
+    } catch {
+      data = null;
+    }
+
+    if (!response.ok) {
+      const errors = data?.errors
+        ? Object.entries(data.errors)
+            .map(([field, messages]) =>
+              `${field}: ${Array.isArray(messages) ? messages.join(', ') : messages}`,
+            )
+            .join('; ')
+        : data?.message;
+
+      throw new Error(
+        errors || `Не удалось опубликовать статью (HTTP ${response.status}).`,
+      );
+    }
+
+    if (!data?.article?.slug) {
+      throw new Error('Сервер вернул некорректный ответ при публикации статьи.');
+    }
+
+    navigate(`/articles/${data.article.slug}`);
+  }
+
+  return (
+    <Form
+      title="Create new article"
+      submitText="Publish Article"
+      onSubmit={createArticle}
+    />
+  );
+}
+
+export default NewArticlePage;

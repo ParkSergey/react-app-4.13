@@ -8,11 +8,20 @@ import SignInPage from './pages/SignInPage.jsx';
 import SignUpPage from './pages/SignUpPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
+import NewArticlePage from './pages/NewArticlePage.jsx';
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
+        <Route
+          path="/new-article"
+          element={
+            <RequireAuth>
+              <NewArticlePage />
+            </RequireAuth>
+          }
+        />
         <Route
           path="/profile"
           element={

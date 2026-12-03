@@ -27,7 +27,7 @@ function Header() {
           <Link to="/">Home</Link>
           {isAuthenticated ? (
             <>
-              <Link className={styles.navItem} to="/editor">
+              <Link className={styles.navItem} to="/new-article">
                 <img src={newPostIcon} alt="" />
                 New Post
               </Link>
