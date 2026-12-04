@@ -1,18 +1,32 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, } from 'react';
+import { useAuth } from '../components/authentification/AuthContext.jsx';
 import Markdown from 'react-markdown';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import UserInfo from '../components/UserInfo/UserInfo';
+import DeleteModal from '../components/modal/DeleteModals.jsx';
 import loadingImage from '../assets/images/loading.svg';
 import refresh from '../assets/images/refresh.svg';
 import styles from './ArticlePage.module.css';
 import Tags from '../components/tags/Tags.jsx';
-
+import Button from '../components/buttons/Buttons.jsx';
+const API_URL = 'https://realworld.habsida.net/api';
 
 function ArticlePage() {
+  const [isOpen, setIsOpen] = useState(false)
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { user } = useAuth();
+  const token = localStorage.getItem('token')
+
+ 
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const isAuthor = Boolean(
+    user && article && user.username === article.author.username,
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,6 +48,33 @@ function ArticlePage() {
       });
     return () => controller.abort();
   }, [slug]);
+  async function handleDelete() {
+    setDeleting(true)
+   
+    
+
+  try {
+      setDeleteError('')
+      const result = await fetch(`${API_URL}/articles/${slug}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Token ${token}`,
+   
+      },
+      });
+      if (!result.ok) throw new Error('Не получилось удалить статью.Попробуйте еще раз.');
+      setIsOpen(false);
+      navigate('/');
+      
+    } catch (error) {
+      setDeleteError(error.message);
+      
+    }
+    finally {
+      setDeleting(false)
+    }
+
+  }
 
   return (
     <>
@@ -70,6 +111,34 @@ function ArticlePage() {
               author={article.author}
               image={article.author.image}
               date={article.createdAt}
+            />
+            {isAuthor && (
+              <>
+                <Button
+                  type="button"
+                  variant="filled"
+                  className={styles.edit}
+                  onClick={() => navigate(`/articles/${article.slug}/edit`)}
+                >
+                  Edit
+                </Button>
+       
+                <Button
+                  className={styles.delete}
+                  type='button'
+                  variant='liked'
+                  onClick={() => setIsOpen(true)}
+                >
+                  Delete
+                </Button>
+              </>
+            )}
+            <DeleteModal
+              deleting={deleting}
+              deleteError={deleteError}
+              isOpen={isOpen}
+              onClose={() => setIsOpen(false)}
+              onConfirm={handleDelete}
             />
           </div>
           <Tags tags={article.tagList} />

@@ -15,7 +15,14 @@ function NewArticlePage() {
         'Content-Type': 'application/json',
         Authorization: `Token ${user.token}`,
       },
-      body: JSON.stringify({ article }),
+      body: JSON.stringify({
+        article: {
+          title: article.title,
+          description: article.description,
+          body: article.body,
+          tagList: article.tags,
+        },
+      }),
     });
     const responseText = await response.text();
     let data;

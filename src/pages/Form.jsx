@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Input from '../components/input/Input.jsx';
 import Button from '../components/buttons/Buttons.jsx';
-import Tags from '../components/tags/Tags.jsx';
 import styles from './Form.module.css';
 
 function Form({ title, defaultValues, onSubmit, submitText }) {
@@ -61,7 +60,7 @@ function Form({ title, defaultValues, onSubmit, submitText }) {
             rules={{ required: 'Введите заголовок статьи' }}
           />
           <Input
-            name="Short description"
+            name="description"
             register={register}
             errors={errors}
             placeholder="Short description"
@@ -75,13 +74,11 @@ function Form({ title, defaultValues, onSubmit, submitText }) {
             placeholder="Input your text"
             rules={{ required: 'Введите текст статьи' }}
           />
-          <Tags
-            className={styles.tags}
+          <Input
             name="tags"
             register={register}
             errors={errors}
             placeholder="Tags (comma separated)"
-            tags={['one', 'something', 'chinese', 'english', 'french']}
           />
           {serverError && (
             <p className={styles.error} role="alert">
@@ -96,7 +93,7 @@ function Form({ title, defaultValues, onSubmit, submitText }) {
               variant="filled"
               disabled={isSubmitting}
             >
-              Publish Article
+              {submitText || 'Publish Article'}
             </Button>
           </div>
         </form>

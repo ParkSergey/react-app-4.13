@@ -6,6 +6,7 @@ function Layout() {
   const location = useLocation();
   return (
     <>
+      
       <Header key={location.pathname} />
       <Outlet />
     </>

@@ -18,14 +18,20 @@
 }
 
 .filled {
-  color: #ffffff;
-  background: #61bb61;
+  width: 54px;
+  height: 32px;
+  font-family: 'SourceSans Pro', sans-serif;
+  font-weight:400;
+  font-size: 12.8px;
+  color: #61bb61;
+  background: #FFFFFF;
   border: 1px solid #61bb61;
   border-radius: 7px;
   cursor: pointer;
 }
 
 .outline {
+  width: 10px;
   color: #61bb61;
   background: #ffffff;
   border: 1px solid #61bb61;
@@ -34,6 +40,7 @@
 }
 
 .liked {
+ 
   color: #BB6161;
   background: #f0f9eb;
   border: 1px solid #BB6161;
