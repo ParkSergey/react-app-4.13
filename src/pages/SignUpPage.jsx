@@ -193,7 +193,7 @@ function SignUpPage() {
                 errors={errors}
                 checked
               />
-              Согласие на обработку пекрсональных данных
+              Согласие на обработку персональных данных
               <Button
                 className={styles.signup}
                 size="large"
