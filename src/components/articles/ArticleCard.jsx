@@ -5,8 +5,8 @@ import { Link } from 'react-router-dom';
 import Tags from '../tags/Tags.jsx';
 import Button from '../buttons/Buttons.jsx';
 import image from '../../assets/images/heart.svg';
-function ArticleCard({ article  }) {
-  const [count, setCount] = useState(0)
+function ArticleCard({ article, author = article.author }) {
+  const [count, setCount] = useState(article.favoritesCount || 0)
 
   function handleClick() {
     setCount(count + 1)
@@ -15,7 +15,7 @@ function ArticleCard({ article  }) {
     <div className={styles.articleCard}>
       <div className={styles.user}>
         <UserInfo
-          author={article.author}
+          author={author}
           image={article.image}
           date={article.createdAt}
         />
@@ -27,7 +27,7 @@ function ArticleCard({ article  }) {
       </div>
 
       <h2 className={styles.title}>
-        <Link className={styles.link} to={`/articles/${article.title}`}>
+        <Link className={styles.link} to={`/articles/${article.slug}`}>
           {article.title}
         </Link>
       </h2>
