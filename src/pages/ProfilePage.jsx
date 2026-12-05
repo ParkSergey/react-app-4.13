@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Pagination from '../components/pagination/Pagination.jsx';
-import UserInfo from '../components/UserInfo/UserInfo.jsx';
 import styles from './ProfilePage.module.css';
 import fallbackAvatar from '../assets/images/Icon.svg';
 import loadingImage from '../assets/images/loading.svg';
@@ -176,40 +174,13 @@ function ProfilePage() {
 
         {!articlesLoading && !articlesError && articles.length > 0 && (
           <div className={styles.articleList}>
-            {articles.map((article) => {
-              const author = article.author || profile;
-
-              return (
-                <>
-                <ArticleCard  article={article}/>
-                  <div className={styles.articleHeader}>
-                    <UserInfo author={author} date={article.createdAt} />
-                    <span
-                      className={styles.favorites}
-                      aria-label={`${article.favoritesCount || 0} favorites`}
-                    >
-                      <span aria-hidden="true">♥</span>
-                      {article.favoritesCount || 0}
-                    </span>
-                  </div>
-                  <h2 className={styles.articleTitle}>
-                    <Link to={`/articles/${article.title}`}>
-                      {article.title || article.title}
-                    </Link>
-                  </h2>
-                  <p className={styles.description}>{article.description}</p>
-                  <div className={styles.articleTags}>
-                    {(article.tagList || []).map((tag) => (
-                      <span className={styles.articleTag} key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                 
-                
-                   </>
-              );
-            })}
+            {articles.map((article) => (
+              <ArticleCard
+                key={article.slug}
+                article={article}
+                author={article.author || profile}
+              />
+            ))}
           </div>
         )}
 
