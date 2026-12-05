@@ -89,7 +89,7 @@ function ArticlePage() {
       {article && !loading && !error && (
         <>
           <article className={styles.title}>
-            <h1 className={styles.article}>{article.slug}</h1>
+            <h1 className={styles.article}>{article.title}</h1>
             <div className={styles.author}>
               <UserInfo
                 author={article.author}

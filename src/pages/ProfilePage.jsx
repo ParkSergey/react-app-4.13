@@ -7,6 +7,7 @@ import fallbackAvatar from '../assets/images/Icon.svg';
 import loadingImage from '../assets/images/loading.svg';
 import refresh from '../assets/images/refresh.svg';
 import Tags from '../components/tags/Tags.jsx';
+import ArticleCard from '../components/articles/ArticleCard.jsx';
 
 const API_URL = 'https://realworld.habsida.net/api';
 const ARTICLES_PER_PAGE = 3;
@@ -28,7 +29,8 @@ function ProfilePage() {
       signal: controller.signal,
     })
       .then((response) => {
-        if (!response.ok) throw new Error(`Failed to load profile (${response.status})`);
+        if (!response.ok)
+          throw new Error(`Failed to load profile (${response.status})`);
         return response.json();
       })
       .then((data) => setProfile(data.user))
@@ -57,7 +59,8 @@ function ProfilePage() {
       { signal: controller.signal },
     )
       .then((response) => {
-        if (!response.ok) throw new Error(`Failed to load articles (${response.status})`);
+        if (!response.ok)
+          throw new Error(`Failed to load articles (${response.status})`);
         return response.json();
       })
       .then((data) => {
@@ -91,7 +94,11 @@ function ProfilePage() {
   }
 
   if (profileError) {
-    return <p className={styles.status} role="alert">Could not load profile: {profileError}</p>;
+    return (
+      <p className={styles.status} role="alert">
+        Could not load profile: {profileError}
+      </p>
+    );
   }
 
   if (!profile) return null;
@@ -173,7 +180,8 @@ function ProfilePage() {
               const author = article.author || profile;
 
               return (
-                <article className={styles.articleCard} key={article.slug}>
+                <>
+                <ArticleCard  article={article}/>
                   <div className={styles.articleHeader}>
                     <UserInfo author={author} date={article.createdAt} />
                     <span
@@ -185,8 +193,8 @@ function ProfilePage() {
                     </span>
                   </div>
                   <h2 className={styles.articleTitle}>
-                    <Link to={`/articles/${article.slug}`}>
-                      {article.title || article.slug}
+                    <Link to={`/articles/${article.title}`}>
+                      {article.title || article.title}
                     </Link>
                   </h2>
                   <p className={styles.description}>{article.description}</p>
@@ -197,7 +205,9 @@ function ProfilePage() {
                       </span>
                     ))}
                   </div>
-                </article>
+                 
+                
+                   </>
               );
             })}
           </div>

@@ -8,9 +8,7 @@
   width: min(100%, 938px);
   padding: 32px;
   background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+
 }
 
 .title {

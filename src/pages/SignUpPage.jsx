@@ -184,15 +184,25 @@ function SignUpPage() {
                   value === getValues('password') || 'Пароли не совпадают',
               }}
             />
-
-            <Button
-              className={styles.signup}
-              size="large"
-              type="submit"
-              variant="filled"
-            >
-              Sign Up
-            </Button>
+            <label className={styles.checkboxLabel}>
+              <input
+                className={styles.checkbox}
+                name="checkbox"
+                type="checkbox"
+                register={register}
+                errors={errors}
+                checked
+              />
+              Согласие на обработку пекрсональных данных
+              <Button
+                className={styles.signup}
+                size="large"
+                type="submit"
+                variant="filled"
+              >
+                Sign Up
+              </Button>
+            </label>
           </form>
         </section>
       </main>
