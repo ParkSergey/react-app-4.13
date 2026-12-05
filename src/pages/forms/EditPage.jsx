@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useAuth } from '../components/authentification/AuthContext.jsx';
-import loadingImage from '../assets/images/loading.svg';
-import refresh from '../assets/images/refresh.svg';
+import { useAuth } from '../../components/authentification/AuthContext.jsx';
+import loadingImage from '../../assets/images/loading.svg';
+import refresh from '../../assets/images/refresh.svg';
 import Form from './Form.jsx';
 
 const API_URL = 'https://realworld.habsida.net/api';
@@ -123,17 +123,17 @@ function EditPage() {
 
   return (
     <>
-    <Form
-      title="Edit article"
-      submitText="Update Article"
-      defaultValues={{
-        title: article.title,
-        description: article.description,
-        body: article.body,
-        tags: (article.tagList || []).join(', '),
-      }}
-      onSubmit={updateArticle}
-    />
+      <Form
+        title="Edit article"
+        submitText="Update Article"
+        defaultValues={{
+          title: article.title,
+          description: article.description,
+          body: article.body,
+          tags: (article.tagList || []).join(', '),
+        }}
+        onSubmit={updateArticle}
+      />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../components/authentification/AuthContext.jsx';
+import { useAuth } from '../../components/authentification/AuthContext.jsx';
 import Form from './Form.jsx';
 
 const API_URL = 'https://realworld.habsida.net/api';
@@ -36,8 +36,9 @@ function NewArticlePage() {
     if (!response.ok) {
       const errors = data?.errors
         ? Object.entries(data.errors)
-            .map(([field, messages]) =>
-              `${field}: ${Array.isArray(messages) ? messages.join(', ') : messages}`,
+            .map(
+              ([field, messages]) =>
+                `${field}: ${Array.isArray(messages) ? messages.join(', ') : messages}`,
             )
             .join('; ')
         : data?.message;
@@ -48,7 +49,9 @@ function NewArticlePage() {
     }
 
     if (!data?.article?.slug) {
-      throw new Error('Сервер вернул некорректный ответ при публикации статьи.');
+      throw new Error(
+        'Сервер вернул некорректный ответ при публикации статьи.',
+      );
     }
 
     navigate(`/articles/${data.article.slug}`);

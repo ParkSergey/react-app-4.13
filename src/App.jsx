@@ -1,6 +1,5 @@
 import './App.css';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
-import {} from 'react-router-dom';
 import Layout from './components/layout/Layout.jsx';
 import HomePage from './pages/HomePage.jsx';
 import Article from './pages/ArticlePage.jsx';
@@ -8,14 +7,14 @@ import SignInPage from './pages/SignInPage.jsx';
 import SignUpPage from './pages/SignUpPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
-import NewArticlePage from './pages/NewArticlePage.jsx';
-import EditPage from './pages/EditPage.jsx';
+import NewArticlePage from './pages/forms/NewArticlePage.jsx';
+import EditPage from './pages/forms/EditPage.jsx';
+function PrivateRoute() {
+  const isAuthenticated = localStorage.getItem('token');
+  return isAuthenticated ? <Outlet /> : <Navigate to="/sign-in" replace />;
+}
 
 function App() {
-  function PrivateRoute() {
-    const isAuthenticated = localStorage.getItem('token');
-    return isAuthenticated ? <Outlet /> : <Navigate to="/sign-in" replace />;
-  }
   return (
     <Routes>
       <Route element={<Layout />}>

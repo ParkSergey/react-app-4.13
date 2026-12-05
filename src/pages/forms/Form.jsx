@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import Input from '../components/input/Input.jsx';
-import Button from '../components/buttons/Buttons.jsx';
+import Input from '../../components/input/Input.jsx';
+import Button from '../../components/buttons/Buttons.jsx';
 import styles from './Form.module.css';
 
 function Form({ title, defaultValues, onSubmit, submitText }) {
