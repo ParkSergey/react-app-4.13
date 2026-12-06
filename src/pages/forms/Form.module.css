@@ -54,6 +54,10 @@
   border-radius: 10px;
 }
 
+.body::placeholder {
+  color: #333333;
+}
+
 .error {
   justify-content: flex-start;
   font-family: 'SourceSans Pro', sans-serif;

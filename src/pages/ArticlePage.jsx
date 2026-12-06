@@ -113,7 +113,7 @@ function ArticlePage() {
               date={article.createdAt}
             />
             {isAuthor && (
-              <>
+              <div className={styles.actions}>
                 <Button
                   type="button"
                   variant="filled"
@@ -131,7 +131,7 @@ function ArticlePage() {
                 >
                   Delete
                 </Button>
-              </>
+              </div>
             )}
             <DeleteModal
               deleting={deleting}

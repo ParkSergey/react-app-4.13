@@ -139,3 +139,8 @@ UserInfo {
   background-color: #ffffff;
   border: 1px solid #bb6161;
 }
+
+.actions {
+  display: flex;
+  gap: 8px;
+}

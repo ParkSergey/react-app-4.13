@@ -165,7 +165,7 @@ function SettingsPage() {
               register={register}
               errors={errors}
               type="email"
-              placeholder="email"
+              placeholder="Email Address"
               autoComplete="email"
               rules={{
                 required: 'ВВедите email',

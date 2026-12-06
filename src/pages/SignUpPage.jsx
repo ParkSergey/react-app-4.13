@@ -111,12 +111,10 @@ function SignUpPage() {
     } catch (submitError) {
       setServerError(
         submitError.message ||
-        'Ошибка сервера. Пожалуйста, попробуйте еще раз.',
-       
+          'Ошибка сервера. Пожалуйста, попробуйте еще раз.',
       );
-    };
+    }
   }
-  
 
   return (
     <>
@@ -145,7 +143,7 @@ function SignUpPage() {
               register={register}
               errors={errors}
               type="email"
-              placeholder="email"
+              placeholder="Email address"
               rules={{
                 required: 'Введите email',
                 pattern: {
@@ -209,6 +207,5 @@ function SignUpPage() {
     </>
   );
 }
-
 
 export default SignUpPage;
