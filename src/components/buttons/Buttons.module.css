@@ -23,6 +23,7 @@
   border: 1px solid #61bb61;
   border-radius: 7px;
   cursor: pointer;
+  padding: 8px 16px;
 }
 .outline {
   color: #61bb61;

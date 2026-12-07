@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import ArticleCard from './ArticleCard';
 import Pagination from '../pagination/Pagination.jsx';
+import { useAuth } from '../authentification/AuthContext.jsx';
 import loadingImage from '../../assets/images/loading.svg';
 import refresh from '../../assets/images/refresh.svg';
 const LIMIT = 5;
 function ArticleList() {
+  const { user } = useAuth();
   const [articles, setArticles] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -15,9 +17,15 @@ function ArticleList() {
     const controller = new AbortController();
     setLoading(true);
     setError(null);
-    fetch(`https://realworld.habsida.net/api/articles?limit=${LIMIT}&offset=${(page - 1) * LIMIT}`,
-      { signal: controller.signal }
-  )
+    fetch(
+      `https://realworld.habsida.net/api/articles?limit=${LIMIT}&offset=${(page - 1) * LIMIT}`,
+      {
+        headers: user?.token
+          ? { Authorization: `Token ${user.token}` }
+          : {},
+        signal: controller.signal,
+      },
+    )
         .then((res) => {
           if (!res.ok) throw new Error('error ' + res.status);
           return res.json();
@@ -33,7 +41,7 @@ function ArticleList() {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [page]);
+  }, [page, user?.token]);
   const totalPages = Math.ceil(total / LIMIT)
   return (
     <>

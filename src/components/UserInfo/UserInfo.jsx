@@ -1,8 +1,8 @@
 import styles from './UserInfo.module.css';
 import image from '../../assets/images/Icon.svg';
-function UserInfo({ author, date }) {
+function UserInfo({ author, date, vertical = false }) {
   return (
-    <div className={styles.userInfo}>
+    <div className={`${styles.userInfo} ${vertical ? styles.vertical : ''}`}>
       <img className={styles.image}
         src={author.image || image}
         alt={author.username}
@@ -13,12 +13,15 @@ function UserInfo({ author, date }) {
       />
       <div className={styles.text}>
         <span className={styles.semiBold}>{author.username}</span>
-        <span className={styles.regular}>{new Date(date).toLocaleDateString('en-GB', {
-          day: '2-digit',
-          month: 'long' ,
-          year: 'numeric',
-        })}
-        </span>
+        {date && (
+          <span className={styles.regular}>
+            {new Date(date).toLocaleDateString('en-GB', {
+              day: '2-digit',
+              month: 'long',
+              year: 'numeric',
+            })}
+          </span>
+        )}
       </div>
     </div>
   );

@@ -7,6 +7,26 @@ align-items: center;
 gap: 10px;
 
 }
+.vertical {
+  height: auto;
+  flex-direction: column;
+  gap: 8px;
+}
+.vertical .image {
+  width: 132px;
+  height: 132px;
+}
+.vertical .text {
+  align-items: center;
+}
+.vertical .semiBold {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.vertical .regular {
+  display: none;
+}
 .image {
   border-radius: 50%;
   height: 40px;
@@ -24,16 +44,17 @@ gap: 10px;
   color: #333333;
 }
 .semiBold {
-  font-family: 'SourceSans Pro', sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: #5CB85C;
   line-height: 1px;
 }
 .regular {
-  font-family: 'SourceSans Pro', sans-serif;
   font-size: 12.8px;
   font-weight: 400;
   color: #AAAAAA;
   margin-top: 5px;
 }
+.test {
+  color: red;
+} 

@@ -52,6 +52,13 @@
   white-space: nowrap;
 }
 
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .logout {
   height: 32px;
   padding: 0 10px;

@@ -36,7 +36,14 @@ function Header() {
                 Settings
               </Link>
               <Link className={styles.navItem} to="/profile">
-                <img src={userIcon} alt="" />
+                <img
+                  className={styles.avatar}
+                  src={user.image || userIcon}
+                  alt=""
+                  onError={(event) => {
+                    event.currentTarget.src = userIcon;
+                  }}
+                />
                 {user.username || 'Profile'}
               </Link>
             </>

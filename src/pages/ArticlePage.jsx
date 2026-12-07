@@ -1,36 +1,39 @@
-import { useState, useEffect, } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../components/authentification/AuthContext.jsx';
 import Markdown from 'react-markdown';
-import { useNavigate, useParams } from 'react-router-dom';
-import UserInfo from '../components/UserInfo/UserInfo';
-import DeleteModal from '../components/modal/DeleteModals.jsx';
+import { useParams, useNavigate } from 'react-router-dom';
+import UserInfo from '../components/UserInfo/UserInfo.jsx';
 import loadingImage from '../assets/images/loading.svg';
 import refresh from '../assets/images/refresh.svg';
 import styles from './ArticlePage.module.css';
 import Tags from '../components/tags/Tags.jsx';
 import Button from '../components/buttons/Buttons.jsx';
+import DeleteModal from '../components/modal/DeleteModals.jsx';
+
 const API_URL = 'https://realworld.habsida.net/api';
 
 function ArticlePage() {
-  const [isOpen, setIsOpen] = useState(false)
   const { slug } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
+
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { user } = useAuth();
-  const token = localStorage.getItem('token')
-
- 
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState('');
+  const [favoriting, setFavoriting] = useState(false);
+  const [actionError, setActionError] = useState('');
   const isAuthor = Boolean(
     user && article && user.username === article.author.username,
   );
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`https://realworld.habsida.net/api/articles/${slug}`, {
+    fetch(`${API_URL}/articles/${slug}`, {
+      headers: user?.token
+        ? { Authorization: `Token ${user.token}` }
+        : {},
       signal: controller.signal,
     })
       .then((res) => {
@@ -47,33 +50,52 @@ function ArticlePage() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [slug]);
+  }, [slug, user?.token, user?.username]);
+
   async function handleDelete() {
-    setDeleting(true)
-   
-    
-
-  try {
-      setDeleteError('')
-      const result = await fetch(`${API_URL}/articles/${slug}`, {
-      method: 'DELETE',
-      headers: {
-        Authorization: `Token ${token}`,
-   
-      },
+    setDeleting(true);
+    setActionError('');
+    try {
+      const response = await fetch(`${API_URL}/articles/${slug}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Token ${localStorage.getItem('token')}`,
+        },
       });
-      if (!result.ok) throw new Error('Не получилось удалить статью.Попробуйте еще раз.');
-      setIsOpen(false);
-      navigate('/');
-      
-    } catch (error) {
-      setDeleteError(error.message);
-      
+      if (!response.ok) {
+        throw new Error(`Не удалось удалить статью (${response.status}).`);
+      }
+      navigate('/articles');
+    } catch (err) {
+      setActionError(err.message);
+    } finally {
+      setDeleting(false);
     }
-    finally {
-      setDeleting(false)
-    }
+  }
 
+  async function handleFavorite() {
+    setFavoriting(true);
+    setActionError('');
+    try {
+      const response = await fetch(
+        `${API_URL}/articles/${slug}/favorite`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Token ${user.token}`,
+          },
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`Не удалось добавить в избранное (${response.status}).`);
+      }
+      const data = await response.json();
+      setArticle(data.article);
+    } catch (err) {
+      setActionError(err.message);
+    } finally {
+      setFavoriting(false);
+    }
   }
 
   return (
@@ -89,59 +111,73 @@ function ArticlePage() {
       {article && !loading && !error && (
         <>
           <article className={styles.title}>
-            <h1 className={styles.article}>{article.title}</h1>
+            <h1 className={styles.article}>{article.title || article.slug}</h1>
             <div className={styles.author}>
               <UserInfo
                 author={article.author}
                 image={article.author.image}
-                date={article.createdAt}
+                vertical
               />
+             
+              
             </div>
+
           </article>
 
+          {actionError && (
+            <p className={styles.error} role="alert">
+              {actionError}
+            </p>
+          )}
+
           <div className={styles.body}>
-            <Markdown>
-              {article.body.replace(/(^|\n\n)[ \t]+/g, '$1')}
-            </Markdown>
+            <Markdown>{article.body.replace(/(^|\n\n)[ \t]+/g, '$1')}</Markdown>
           </div>
-       
 
           <div className={styles.userinfo}>
             <UserInfo
               author={article.author}
               image={article.author.image}
-              date={article.createdAt}
             />
+            
             {isAuthor && (
               <div className={styles.actions}>
                 <Button
-                  type="button"
                   variant="filled"
-                  className={styles.edit}
-                  onClick={() => navigate(`/articles/${article.slug}/edit`)}
+                  onClick={() => navigate(`/articles/${slug}/edit`)}
                 >
                   Edit
                 </Button>
-       
                 <Button
-                  className={styles.delete}
-                  type='button'
-                  variant='liked'
-                  onClick={() => setIsOpen(true)}
+                  variant="liked"
+                  onClick={() => setConfirmOpen(true)}
                 >
                   Delete
                 </Button>
               </div>
             )}
-            <DeleteModal
-              deleting={deleting}
-              deleteError={deleteError}
-              isOpen={isOpen}
-              onClose={() => setIsOpen(false)}
-              onConfirm={handleDelete}
-            />
+
+            {!isAuthor && (
+              <Button
+                onClick={handleFavorite}
+                disabled={!user || favoriting || article.favorited}
+                aria-pressed={Boolean(article.favorited)}
+              >
+                Favorite article
+              </Button>
+            )}
           </div>
           <Tags tags={article.tagList} />
+
+          {confirmOpen && (
+            <DeleteModal
+              isOpen={confirmOpen}
+              onClose={() => setConfirmOpen(false)}
+              onConfirm={handleDelete}
+              deleting={deleting}
+              deleteError={actionError}
+            />
+          )}
         </>
       )}
     </>

@@ -54,7 +54,12 @@ function ProfilePage() {
 
     fetch(
       `${API_URL}/articles?${filter}&limit=${ARTICLES_PER_PAGE}&offset=${(page - 1) * ARTICLES_PER_PAGE}`,
-      { signal: controller.signal },
+      {
+        headers: {
+          Authorization: `Token ${localStorage.getItem('token')}`,
+        },
+        signal: controller.signal,
+      },
     )
       .then((response) => {
         if (!response.ok)
@@ -135,7 +140,7 @@ function ProfilePage() {
             aria-selected={activeTab === 'my-articles'}
             onClick={() => changeTab('my-articles')}
           >
-            My Articles
+            Your Feed
           </button>
           <button
             className={activeTab === 'favorited' ? styles.activeTab : ''}
@@ -144,7 +149,7 @@ function ProfilePage() {
             aria-selected={activeTab === 'favorited'}
             onClick={() => changeTab('favorited')}
           >
-            Favorited Articles
+            Your Feed
           </button>
         </div>
 
@@ -175,11 +180,40 @@ function ProfilePage() {
         {!articlesLoading && !articlesError && articles.length > 0 && (
           <div className={styles.articleList}>
             {articles.map((article) => (
-              <ArticleCard
-                key={article.slug}
-                article={article}
-                author={article.author || profile}
-              />
+              <>
+                <ArticleCard
+                  key={article.slug}
+                  article={article}
+                  author={article.author || profile}
+                  onFavoriteChange={(updatedArticle) => {
+                    if (
+                      activeTab !== 'favorited' ||
+                      updatedArticle.favorited
+                    ) {
+                      return;
+                    }
+
+                    setArticleResponse((current) => {
+                      if (current?.key !== requestKey) return current;
+                      return {
+                        ...current,
+                        articles: current.articles.filter(
+                          (item) => item.slug !== updatedArticle.slug,
+                        ),
+                        articlesCount: Math.max(
+                          0,
+                          current.articlesCount - 1,
+                        ),
+                      };
+                    });
+
+                    const nextCount = Math.max(0, articlesCount - 1);
+                    if (page > 1 && (page - 1) * ARTICLES_PER_PAGE >= nextCount) {
+                      setPage(page - 1);
+                    }
+                  }}
+                />
+              </>
             ))}
           </div>
         )}
