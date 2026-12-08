@@ -116,7 +116,7 @@ function ArticlePage() {
               <UserInfo
                 author={article.author}
                 image={article.author.image}
-                vertical
+                date={article.createdAt}
               />
              
               
@@ -134,10 +134,13 @@ function ArticlePage() {
             <Markdown>{article.body.replace(/(^|\n\n)[ \t]+/g, '$1')}</Markdown>
           </div>
 
+          <Tags tags={article.tagList} className={styles.articleTags} />
+
           <div className={styles.userinfo}>
             <UserInfo
               author={article.author}
               image={article.author.image}
+              date={article.createdAt}
             />
             
             {isAuthor && (
@@ -167,7 +170,6 @@ function ArticlePage() {
               </Button>
             )}
           </div>
-          <Tags tags={article.tagList} />
 
           {confirmOpen && (
             <DeleteModal

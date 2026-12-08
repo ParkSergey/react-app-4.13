@@ -24,6 +24,7 @@
   border-radius: 7px;
   cursor: pointer;
   padding: 8px 16px;
+  min-width: 160px;
 }
 .outline {
   color: #61bb61;

@@ -41,7 +41,13 @@ function NewArticlePage() {
                 `${field}: ${Array.isArray(messages) ? messages.join(', ') : messages}`,
             )
             .join('; ')
-        : data?.message;
+        : data?.message || responseText;
+
+      if (/UNIQUE constraint failed:\s*articles\.slug\b/i.test(errors || '')) {
+        throw new Error(
+          'Статья с таким заголовком уже существует. Измените заголовок.',
+        );
+      }
 
       throw new Error(
         errors || `Не удалось опубликовать статью (HTTP ${response.status}).`,
