@@ -2,9 +2,17 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Input from '../../components/input/Input.jsx';
 import Button from '../../components/buttons/Buttons.jsx';
+import Tags from '../../components/tags/Tags.jsx';
 import styles from './Form.module.css';
 
-function Form({ title, defaultValues, onSubmit, submitText }) {
+function Form({
+  title,
+  defaultValues,
+  onSubmit,
+  submitText,
+  showTags = true,
+  tagOptions = [],
+}) {
   const [serverError, setServerError] = useState('');
   const {
     register,
@@ -74,12 +82,20 @@ function Form({ title, defaultValues, onSubmit, submitText }) {
             placeholder="Input your text"
             rules={{ required: 'Введите текст статьи' }}
           />
-          <Input
-            name="tags"
-            register={register}
-            errors={errors}
-            placeholder="Tags (comma separated)"
-          />
+          {showTags && (
+            <Input
+              name="tags"
+              register={register}
+              errors={errors}
+              placeholder="Tags (comma separated)"
+            />
+          )}
+          {!showTags && (
+            <Tags
+              className={styles.tagOptions}
+              tags={tagOptions}
+            />
+          )}
           {serverError && (
             <p className={styles.error} role="alert">
               {serverError}

@@ -3,6 +3,7 @@ import { useAuth } from '../../components/authentification/AuthContext.jsx';
 import Form from './Form.jsx';
 
 const API_URL = 'https://realworld.habsida.net/api';
+const POPULAR_TAGS = ['one', 'something', 'chinese', 'english', 'french'];
 
 function NewArticlePage() {
   const navigate = useNavigate();
@@ -67,6 +68,8 @@ function NewArticlePage() {
     <Form
       title="Create new article"
       submitText="Publish Article"
+      showTags={false}
+      tagOptions={POPULAR_TAGS}
       onSubmit={createArticle}
     />
   );

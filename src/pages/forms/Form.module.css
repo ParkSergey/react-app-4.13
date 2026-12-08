@@ -48,6 +48,14 @@
   padding-left: 0;
 }
 
+.form .tagOptions {
+  width: 480px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
 .body {
   width: 480px;
   height: 100px;
