@@ -31,21 +31,20 @@
   border: none;
 }
 .article {
-  align-self: flex-start;
+  display: flex;
   font-family: 'Titillium Web', sans-serif;
   font-weight: 700;
   font-size: 24px;
   line-height: 1;
-  margin-left: 240px;
+  width: 100%;
   color: #ffffff;
-
 }
 ul.articleTags {
   justify-content: flex-start;
-  margin-left: 240px;
-  margin-top:  24px;
-  margin-bottom: 24px;
-  
+  flex-wrap: wrap;
+  width: calc(100% - 32px);
+  max-width: 700px;
+  margin: 24px auto;
 }
 .title {
   display: flex;
@@ -53,8 +52,23 @@ ul.articleTags {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  min-height: 158px;
+  min-height: 282px;
   background-color:#333333;
+}
+.alignedContent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+}
+.authenticatedContent {
+  max-width: var(--header-auth-container-width);
+  padding-left: var(--header-brand-inset);
+}
+.guestContent {
+  max-width: var(--header-container-width);
+  padding: 0 var(--header-guest-gutter) 0
+    calc(var(--header-brand-inset) + var(--header-guest-gutter));
 }
 .articleContent {
   width: calc(100% - 48px);
@@ -64,18 +78,17 @@ ul.articleTags {
 }
 .body {
   color: #333333;
-  text-align: center;
+  text-align: left;
   max-width: 700px;
-  width: calc(100% - var(--body-start-offset, 0px));
-  margin-left: var(--body-start-offset, 0px);
-  margin-top: 34px;
-  margin-left: 240px;
+  width: 100%;
+  margin: 34px 0 0;
+  overflow-wrap: anywhere;
 }
 
 .body > * {
   text-align: left;
   color: #333333;
-  margin-left: 10px;
+  margin-left: 0;
   padding: 0;
   line-height: 1.4;
 
@@ -84,7 +97,7 @@ ul.articleTags {
   white-space: pre-wrap;
   word-break: break-word;
   font-family: inherit;
-  margin-left: 250px;
+  margin-left: 0;
 }
 .body code {
   display: block;
@@ -119,9 +132,8 @@ UserInfo {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  align-self: flex-start;
   margin-top: 8px;
-  margin-left: 240px;
+  margin-left: 0;
 }
 
 .headerWrap {
@@ -161,6 +173,40 @@ ul .tags {
   gap: 8px;
 }
 .body p {
-  width: 860px;
+}
+
+@media (max-width: 768px) {
+  .article {
+    width: 100%;
+    margin-left: 0;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .author {
+    align-self: flex-start;
+    margin-left: 0;
+  }
+
+  ul.articleTags {
+    flex-wrap: wrap;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .body {
+    margin: 24px auto 0;
+  }
+
+  .body img,
+  .body video,
+  .body table {
+    max-width: 100%;
+  }
+
+  .userinfo {
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
 }
 

@@ -111,17 +111,22 @@ function ArticlePage() {
       {article && !loading && !error && (
         <>
           <article className={styles.title}>
-            <h1 className={styles.article}>{article.title || article.slug}</h1>
-            <div className={styles.author}>
-              <UserInfo
-                author={article.author}
-                image={article.author.image}
-                date={article.createdAt}
-              />
-             
-              
+            <div
+              className={`${styles.alignedContent} ${
+                user ? styles.authenticatedContent : styles.guestContent
+              }`}
+            >
+              <h1 className={styles.article}>
+                {article.title || article.slug}
+              </h1>
+              <div className={styles.author}>
+                <UserInfo
+                  author={article.author}
+                  image={article.author.image}
+                  date={article.createdAt}
+                />
+              </div>
             </div>
-
           </article>
 
           {actionError && (
@@ -130,8 +135,16 @@ function ArticlePage() {
             </p>
           )}
 
-          <div className={styles.body}>
-            <Markdown>{article.body.replace(/(^|\n\n)[ \t]+/g, '$1')}</Markdown>
+          <div
+            className={`${styles.alignedContent} ${
+              user ? styles.authenticatedContent : styles.guestContent
+            }`}
+          >
+            <div className={styles.body}>
+              <Markdown>
+                {article.body.replace(/(^|\n\n)[ \t]+/g, '$1')}
+              </Markdown>
+            </div>
           </div>
 
           <Tags tags={article.tagList} className={styles.articleTags} />

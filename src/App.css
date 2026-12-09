@@ -18,6 +18,12 @@
   src: url('./assets/fonts/SourceSansPro-SemiBold.ttf') format('truetype');
   font-weight: 600;
 }
+:root {
+  --header-container-width: 1280px;
+  --header-auth-container-width: 920px;
+  --header-brand-inset: 65px;
+  --header-guest-gutter: 24px;
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -29,7 +35,7 @@ body {
   margin: 0;
 }
 #root {
-  max-width: 1280px;
+  max-width: var(--header-container-width);
   margin: 0 auto;
 }
 
