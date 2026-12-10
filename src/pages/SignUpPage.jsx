@@ -109,10 +109,12 @@ function SignUpPage() {
       login(responseData.user);
       navigate('/articles');
     } catch (submitError) {
-      setServerError(
-        submitError.message ||
+      setError('root.server', {
+        type: 'server',
+        message:
+          submitError.message ||
           'Ошибка сервера. Пожалуйста, попробуйте еще раз.',
-      );
+      });
     }
   }
 
@@ -182,6 +184,11 @@ function SignUpPage() {
                   value === getValues('password') || 'Пароли не совпадают',
               }}
             />
+            {errors.root?.server && (
+              <p className={styles.error} role="alert">
+                {errors.root.server.message}
+              </p>
+            )}
             <label className={styles.checkboxLabel}>
               <input
                 className={styles.checkbox}
